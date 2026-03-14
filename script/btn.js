@@ -75,9 +75,10 @@ const avaiablestat = document.getElementById('available');
 switchtab(currenttab);
 
 
-document.getElementById('jobs-container').addEventListener('click',function(event){
+document.addEventListener('click',function(event){
   const clickedelement=event.target;
   const card = clickedelement.closest(".job-card");
+ 
   const parent = card.parentNode;
   const status = card.querySelector('.statuss');
  
@@ -85,25 +86,24 @@ document.getElementById('jobs-container').addEventListener('click',function(even
     console.log('interview clicked')
     status.innerText = "Interviewed";
     interviewcontainer.appendChild(card);
-    updatestat();
-    switchtab(currenttab);
+  
 
   }
   else if(clickedelement.classList.contains('rejected')){
     console.log('rejected')
     status.innerText = "Rejected";
     rejectedcontainer.appendChild(card);
-    updatestat();
-    switchtab(currenttab);
+   
 
   }
   else if(clickedelement.classList.contains('delete')){
     console.log('delete');
     parent.removeChild(card);
-    updatestat();
-    switchtab(currenttab);
+    
 
   }
+  updatestat();
+    switchtab(currenttab);
 
 
 });
@@ -119,5 +119,5 @@ function updatestat(){
 
 
 }
-updatestat();
+
 
